@@ -26,8 +26,8 @@ a{color:inherit}
 @keyframes hzm{to{background-position:46px 0}}
 .bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(var(--p,0));z-index:9}
 h2.on{animation:hd .8s cubic-bezier(.2,.8,.2,1) both}@keyframes hd{from{clip-path:inset(0 100% 0 0);transform:translateX(-24px)}to{clip-path:inset(0 -5% -10% 0)}}
-.on>.it{animation:it .65s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*90ms)}@keyframes it{from{transform:translateY(34px) rotate(-3deg);opacity:0}}
-.on>.sl{animation:sl .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.on>.it{animation:it .65s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*90ms)}@keyframes it{from{transform:translateY(34px) rotate(-3deg);opacity:0}}
+.on>.sl{animation:sl .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}@keyframes sl{from{transform:translateX(60px);opacity:0}}
 .js .wait:not(.on) *{animation-play-state:paused!important}
 .js :not(.on)>.it,.js :not(.on)>.sl{opacity:0}
 .js h2:not(.on){opacity:0}
@@ -48,7 +48,7 @@ nav .links a{text-decoration:none;font-weight:600;white-space:nowrap;padding:10p
 nav .links a:hover{background-size:100% 3px}
 </style>
 <div class="bar" id="bar" aria-hidden="true"></div>
-<nav><b>Nipun Anand</b><div class="links scroll"><a href="#building">Building</a><a href="#chess">Chess</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Nipun Anand</b><div class="links scroll"><a href="#building">Building</a><a href="#chess">Chess</a><a href="#work">Moves</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -140,7 +140,8 @@ header{position:relative;overflow:hidden}
 
 <style>
 #building{background:var(--paper);color:var(--pk)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 26px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:40px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{padding:26px;display:flex;flex-direction:column;gap:10px;color:var(--dk);border:3px solid var(--dk);box-shadow:8px 8px 0 var(--dk);rotate:-1.2deg;transition:transform .2s,box-shadow .2s,rotate .2s}
 .card:nth-child(even){rotate:1deg}
 .card:hover{rotate:0deg;transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--dk)}
@@ -160,8 +161,8 @@ a.card:hover .go{text-decoration-thickness:3px}
 
 <style>
 .stats{background:var(--sun);color:var(--dk)}
-.stats .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 0}
-@media(max-width:700px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .in>div:last-child{grid-column:1/-1}}
+.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 0}
+@media(max-width:700px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats .in>div{padding:8px 14px 8px 16px;border-left:3px solid var(--dk)}
 .stats b{display:block;font:900 clamp(40px,5.2vw,76px)/1 Archivo,sans-serif;font-stretch:72%}
 .stats .in>div{padding-block:14px}
@@ -198,6 +199,7 @@ a.card:hover .go{text-decoration-thickness:3px}
 .lad b{font:900 26px/1 Archivo;font-stretch:75%;min-width:2.4ch}
 @keyframes up{from{transform:scaleX(0)}}
 @media(max-width:520px){.lad div{width:100%}}
+.cc{font-weight:800;background:#fff;padding:1px 8px;border:2px solid var(--dk);box-shadow:3px 3px 0 var(--dk);text-decoration:none;white-space:nowrap;display:inline-block;transition:transform .15s,box-shadow .15s}.cc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--dk)}
 .path{margin-top:30px;display:grid;gap:10px;max-width:460px}
 .path div{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-weight:600}
 .path s{display:block;height:22px;background:var(--dk);text-decoration:none;transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
@@ -217,7 +219,7 @@ a.card:hover .go{text-decoration-thickness:3px}
   <div>
     <h2>Chess first</h2>
     <p>FIDE-rated since 2022 (ID 88122433) and school team captain from 2023 to 2026. Online I hold all three Chess.com Arena titles, up to Arena International Master.</p>
-    <p>As captain I ran training for the team and organised a tournament for RDIAS students in August 2024.</p>
+    <p>I also build things for chess players. <a class="cc" href="https://nipuncanyou.github.io/ChessFutcards/">Chess Cards</a> turns any Lichess or Chess.com username into a player card, with stats computed from real rated games.</p>
     <div class="lad" aria-label="Chess.com Arena titles"><div style="--h:72%"><b>ACM</b>Arena Candidate Master</div><div style="--h:86%"><b>AFM</b>Arena FIDE Master</div><div style="--h:100%"><b>AIM</b>Arena International Master</div></div>
     <div class="path" id="path" aria-label="FIDE rating path"></div>
   </div>
@@ -225,21 +227,31 @@ a.card:hover .go{text-decoration-thickness:3px}
 </div></section>
 
 <style>
-#work .row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid rgba(255,255,255,.22);transition:padding .2s}
-#work .row{position:relative}
-#work .row::before{content:'';position:absolute;inset:0;background:rgba(255,216,77,.12);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:-1}
-#work .row:hover::before{transform:none}
-#work .row:hover{padding-left:14px}
-#work .list{position:relative;z-index:0}
-#work .row:last-child{border-bottom:2px solid rgba(255,255,255,.22)}
-#work .when{color:var(--sun);font-weight:600}
-#work h3{font-size:22px;font-weight:800}
-#work p{margin:6px 0 0;color:var(--soft);max-width:64ch}
-#work .list{margin-top:32px}
-@media(max-width:600px){#work .row{grid-template-columns:1fr;gap:4px}}
+#work h2+p{color:var(--soft);font-size:18px;margin:14px 0 0;max-width:52ch}
+#work .list{margin-top:36px;display:grid;gap:22px}
+.job{background:#fff;color:var(--dk);border:3px solid var(--dk);box-shadow:7px 7px 0 var(--dk);rotate:var(--t,0deg);transition:rotate .2s,transform .2s,box-shadow .2s;position:relative}
+.job:nth-child(odd){--t:-.35deg}.job:nth-child(even){--t:.35deg}
+.job:hover,.job[open]{rotate:0deg;transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--dk)}
+.job.gold{background:#ffc21a}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 44px;gap:18px;align-items:center;padding:18px 20px;min-height:44px}
+.job summary::-webkit-details-marker{display:none}
+.job summary:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.job .when{font-weight:600;font-size:14px}
+.job h3{font-size:22px;font-weight:900;font-stretch:80%}
+.job .sub{display:block;margin-top:4px;font-size:15px}
+.job .pm{width:40px;height:40px;border:3px solid var(--dk);display:grid;place-items:center;font:900 24px/1 Archivo;background:var(--sun);transition:transform .25s;justify-self:end}
+.job.gold .pm{background:#fff}
+.job[open] .pm{transform:rotate(45deg)}
+.job .star{position:absolute;top:-14px;right:70px;background:var(--dk);color:#ffc21a;font:900 14px/1 Archivo;font-stretch:80%;text-transform:uppercase;padding:6px 10px;rotate:3deg}
+.job .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:4px 20px 22px;border-top:3px dashed var(--dk);margin:0 20px;padding-inline:0;padding-top:18px;animation:op .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes op{from{transform:translateY(-10px);opacity:0}}
+.job .more b{display:block;font:900 15px/1.1 Archivo;font-stretch:80%;text-transform:uppercase;margin-bottom:6px}
+.job .more p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:700px){.job summary{grid-template-columns:minmax(0,1fr) 44px}.job .when{grid-column:1/-1}.job .more{grid-template-columns:1fr}.job .star{right:16px}}
 </style>
 <section id="work" class="band"><div class="in">
-  <h2>Work so far</h2>
+  <h2>Moves I've made</h2>
+  <p>Newest first. Tap any one to see the setup, what I did and what came of it. The gold ones are the work I'm proudest of.</p>
   <div class="list" id="jobs"></div>
 </div></section>
 
@@ -295,7 +307,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
-const hot={2:['Chess','#chess'],13:['FIDE paper','#p-fide'],27:['STRR','#p-strr'],36:['Chess Cards','#p-cards'],53:['MUIF','#p-muif'],58:['SSL','#p-ssl']};
+const hot={2:['Chess','#chess'],13:['FIDE paper','#p-fide'],27:['STRR','#p-strr'],36:['Chess Cards','https://nipuncanyou.github.io/ChessFutcards/'],53:['MUIF','#p-muif'],58:['SSL','#p-ssl']};
 let b='';for(let i=0;i<64;i++){const r=i>>3,c=i&7,h=hot[i],cls=h?'hot':((r+c)%2?'d':'l');b+=`<i class="${cls}" style="--d:${r+c*7}">${h?`<a href="${h[1]}">${esc(h[0])}</a>`:''}</i>`}
 b+='<div class="kn" id="kn" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 36h22v-4H10zM12 31h18c0-7-3-10-3-15 0-6-4-10-10-10l-2-3-2 5-4 6c-1 2 0 4 2 4l4-2c1 3-1 6-3 9z" fill="#fff" stroke="#11143a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="12" r="1.6" fill="#11143a"/></svg></div>';
 $('board').innerHTML=b;
@@ -314,12 +326,10 @@ const P=[
  {k:'strr',r:'Founder',t:'STRR',d:'My coffee brand. The first product is Odd Hour, a 200 ml pouch of Arabica coffee concentrate you mix with milk or water at home.',l:'Shop at strr.in',u:'https://strr.in'},
  {k:'fide',r:'Research report',t:'Where FIDE Ratings Miss',d:'Tested FIDE\'s rating table against 1,510,378 classical games from 12 seasons. It overstates rating gaps by about 20%, juniors come out about 50 points underrated, and every fix I tested beat plain ratings in 11 of 11 seasons. Independent, not peer reviewed.',l:'Read the report',u:'https://nipuncanyou.github.io/fide-rating-research/report/'},
  {k:'muif',r:'Investment Team Representative',t:'MUIF',d:'The Masters\' Union Investment Fund. I research stocks and ETFs on the university\'s Bloomberg Terminals, review the portfolio and design the newsletter, Paisa & Perspective.',l:'MUIF on LinkedIn',u:'https://www.linkedin.com/search/results/companies/?keywords=Masters%27%20Union%20Investment%20Fund'},
- {k:'ikag',r:'Co-founder',t:'I know a guy, who knows a guy',d:'A selective discussion club for a batch of about 600. Rooms of eight, real debate topics, entry by application. It started with me pitching it to classes mid-lecture.'},
- {k:'cards',r:'Side project',t:'Chess Cards',d:'Type any Lichess or Chess.com username and get a player card with six stats and an archetype, computed from real rated games.',l:'Make your card',u:'https://nipuncanyou.github.io/ChessFutcards/'}
 ];
 $('projects').innerHTML=P.map((p,i)=>{const tag=p.u?'a':'article',at=p.u?` href="${esc(p.u)}"`:'';return `<${tag} id="p-${p.k}" class="card c${i%6} rv"${at}><span class="role">${esc(p.r)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<span class="go">${esc(p.l)} →</span>`:''}</${tag}>`}).join('');
 
-const S=[['2,800','cups of STRR coffee sold'],['0.1%','top of Chess.com worldwide'],['1 of 6','picked from 350+ applicants for MUIF'],['78','closed trades on written record'],['300+','at Confluence 3.0, which I headed']];
+const S=[['2,800+','cups of STRR coffee sold'],['0.1%','top of Chess.com worldwide'],['1 of 6','picked from 350+ applicants for MUIF'],['AIM','Arena International Master on Chess.com']];
 $('stats').innerHTML=S.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
 const cnt=el=>{const m=el.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const n=+m[1].replace(/,/g,''),c=m[1].includes(','),t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200),v=Math.round(n*(1-(1-k)**3));el.textContent=(c?v.toLocaleString('en-IN'):v)+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('#stats b').forEach(b=>io.observe(b))}
@@ -345,23 +355,25 @@ const PC=['♛','♜','♝','♞','♟'];
 $('results').innerHTML=RS.map((r,i)=>`<li data-p="${PC[i]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('');
 
 const J=[
- ['Aug to Sep 2026','Founder\'s Office intern, Vilton Craft Overseas','Built the B2B content function from zero for a handcrafted glass decor exporter in Firozabad, ran its Instagram and LinkedIn, and mapped four buyer segments.'],
- ['Dec 2025 to now','Fund manager, MoneyPsychologyWithArshiya','A seven-figure equity and ETF portfolio, run macro-first: a few concentrated positions with a cash reserve kept alongside.'],
- ['Jun 2025 to Jan 2026','PR and Marketing Manager, Discourse.co','Organised 20+ low-cost career events, about ₹30 a ticket, connecting class 11 and 12 students with industry professionals.'],
- ['May to Aug 2025','Event Head, Confluence 3.0','My school\'s flagship interschool fest across 50+ schools. I also ran its two-round treasure hunt, with about 50 finalists from 10 invited schools and 15 volunteers.'],
- ['Jun to Jul 2025','Outreach Manager, NextGen','Sponsor and partnership outreach for International Youth Conference 1.0: 200+ participants and ₹10,000+ raised by cold outreach.'],
- ['Mar to May 2025','Web developer, Anand & Company','Rebuilt the online storefront for my family\'s wholesale dry fruits business and fixed 10+ critical issues. Online transactions rose 60% over six months.'],
- ['2022 to 2025','Copywriter, Remote Chess Academy and others','Started by pre-ordering a course in class 10 and cold-emailing chess YouTubers. Remote Chess Academy had 300k subscribers when I started writing for it. My first paycheque went into my first investment.'],
- ['Dec 2022 to Dec 2023','Parliamentary Member, World Teen Parliament','Selected through a global video submission.']
+ {w:'Aug 2026 to now',t:'Co-founder',o:'I know a guy, who knows a guy',a:'Masters\' Union has a batch of about 600, and most people never find the ones they came here to meet.',b:'Built a selective discussion club: rooms of eight, pre-researched debate topics, entry by application. I started by pitching it to classes mid-lecture, then ran a campus poster campaign whose QR code led to a Rickroll titled with the club\'s name.',c:'Applications run on a rolling basis. People who stand out in the rooms get invited to a private inner group.'},
+ {w:'Aug to Sep 2026',t:'Founder\'s Office intern',o:'Vilton Craft Overseas',a:'A B2B exporter of handcrafted glass decor and candles, with no content or sales material when I joined.',b:'Built the B2B content function from zero with a 30-day channel strategy and ran Instagram and LinkedIn. Made the product catalogue with per-item specs, produced the Diwali collection visuals, and built one lead sheet of distributors across Ludhiana, Delhi, Jaipur and Agra.',c:'Mapped four buyer segments for the business: corporate gifting, wedding and event decor, HORECA and retail.'},
+ {g:1,w:'Dec 2025 to now',t:'Fund manager',o:'MoneyPsychologyWithArshiya',a:'I started investing at 15 with ₹10,000 my sister let me try in her account. I grew it to about ₹17,000, and she gave me more.',b:'Today I run a seven-figure equity and ETF mandate for a firm and place every trade myself. I work macro-first, every position gets a written entry and exit thesis, and idle cash sits in index ETFs.',c:'78 closed trades through September 2026, each one with a written record of why I got in and why I got out.'},
+ {w:'Jun 2025 to Jan 2026',t:'PR and Marketing Manager',o:'Discourse.co',a:'A student-run dialogue platform for school students.',b:'Promoted its webinars and events and handled outreach, helping run 20+ low-cost career sessions at about ₹30 a ticket.',c:'Class 11 and 12 students got to talk directly with industry professionals.'},
+ {w:'Jun to Jul 2025',t:'Outreach Manager',o:'NextGen, International Youth Conference 1.0',a:'A first-edition youth conference with no sponsors and no speakers lined up.',b:'Cold-pitched sponsors and speakers. Brought in speakers from Luxembourg and a serving IAS officer of Haryana as chief guest.',c:'₹10,000+ raised in sponsorship and 200+ participants on the day.'},
+ {w:'May to Aug 2025',t:'Event Head',o:'Confluence 3.0',a:'My school\'s flagship interschool fest, with 300+ participants from 50+ schools.',b:'Designed and ran its treasure hunt: online prelims, then about 50 finalists from 10 invited schools on the ground. I owned the budget, logistics and round design, and led 15 volunteers across clues, staging and live management.',c:'200+ participants from 20 to 25 schools played it.'},
+ {w:'Mar to May 2025',t:'Web developer',o:'Anand & Company',a:'My family\'s wholesale dry fruits business had an online storefront that was losing orders.',b:'Rebuilt the storefront, fixed 10+ critical technical issues and redesigned the checkout flow.',c:'Online transactions rose 60% over the next six months.'},
+ {w:'Apr 2023 to Apr 2026',t:'Chess team captain',o:'Rukmini Devi Public School',a:'A school chess team that needed someone to run training.',b:'Led training and mentoring, and represented the school at inter-school and state events. In August 2024 I organised a chess tournament for RDIAS students.',c:'Three years as captain, alongside my own run to the U-19 Nationals for Delhi.'},
+ {w:'Dec 2022 to Dec 2023',t:'Parliamentary Member',o:'World Teen Parliament',a:'A global teen parliament that picks members through video submissions.',b:'Applied with a video and was selected.',c:'A year as a Parliamentary Member, debating with teenagers from other countries.'},
+ {g:1,w:'Nov 2022 to Sep 2025',t:'Copywriter',o:'Remote Chess Academy and others',a:'I was 15, in class 10, and had just bought an online copywriting course.',b:'Googled chess YouTubers one by one, found their emails and cold-emailed them before school. A grandmaster\'s channel, Remote Chess Academy, replied. I wrote their emails, scripts and copy for almost three years.',c:'My first paycheque was $300. It became my first investment, and I earned ₹30,000+ from copywriting in total.'}
 ];
-$('jobs').innerHTML=J.map(j=>`<div class="row"><div class="when">${esc(j[0])}</div><div><h3>${esc(j[1])}</h3><p>${esc(j[2])}</p></div></div>`).join('');
+$('jobs').innerHTML=J.map(j=>`<details class="job${j.g?' gold':''}">${j.g?'<span class="star">★ Proudest</span>':''}<summary><span class="when">${esc(j.w)}</span><span><h3>${esc(j.t)}</h3><span class="sub">${esc(j.o)}</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="more"><div><b>The setup</b><p>${esc(j.a)}</p></div><div><b>What I did</b><p>${esc(j.b)}</p></div><div><b>What came of it</b><p>${esc(j.c)}</p></div></div></details>`).join('');
 
 
 document.documentElement.classList.add('js');
-document.querySelectorAll('#stats>div,#ways>div,#results>li,#jobs>.row').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
+document.querySelectorAll('#stats>div,#ways>div,#results>li,#jobs>.job').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
 $('ways').querySelectorAll(':scope>div').forEach(e=>e.classList.add('it'));
 $('results').querySelectorAll(':scope>li').forEach(e=>e.classList.add('sl'));
-$('jobs').querySelectorAll(':scope>.row').forEach(e=>e.classList.add('sl'));
+$('jobs').querySelectorAll(':scope>.job').forEach(e=>e.classList.add('sl'));
 $('stats').querySelectorAll(':scope>div').forEach(e=>e.classList.add('it'));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const targets=[...document.querySelectorAll('h2,#stats,#ways,#results,#jobs,#chs')];
