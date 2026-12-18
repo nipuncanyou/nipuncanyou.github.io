@@ -46,9 +46,13 @@ nav b{font-family:Archivo;font-weight:900;font-size:20px;white-space:nowrap}
 nav .links{display:flex;gap:20px;overflow-x:auto}
 nav .links a{text-decoration:none;font-weight:600;white-space:nowrap;padding:10px 0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 3px no-repeat;transition:background-size .25s}
 nav .links a:hover{background-size:100% 3px}
+nav .rt{display:flex;align-items:center;gap:20px;min-width:0}
+nav .go{flex:none;background:var(--sun);color:var(--dk);font-weight:700;font-size:14px;text-decoration:none;padding:9px 14px;border:2px solid var(--dk);box-shadow:3px 3px 0 var(--dk);transition:transform .15s,box-shadow .15s}
+nav .go:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--dk)}nav .go:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--dk)}
+@media(max-width:560px){nav .links{display:none}}
 </style>
-<div class="bar" id="bar" aria-hidden="true"></div>
-<nav><b>Nipun Anand</b><div class="links scroll"><a href="#building">Building</a><a href="#chess">Chess</a><a href="#work">Moves</a><a href="#contact">Contact</a></div></nav>
+<div class="bar" id="bar" aria-hidden="true"></div><span id="top"></span>
+<nav><b>Nipun Anand</b><div class="rt"><div class="links scroll"><a href="#building">Building</a><a href="#chess">Chess</a><a href="#work">Moves</a><a href="#contact">Contact</a></div><a class="go" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me</a></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -288,7 +292,12 @@ a.card:hover .go{text-decoration-thickness:3px}
 #contact .btn:hover{box-shadow:5px 5px 0 var(--tan)}
 #contact .btn{animation:nudge 5s 1s ease-in-out infinite}
 @keyframes nudge{0%,88%,100%{rotate:0deg}92%{rotate:-3deg}96%{rotate:2deg}}
-#contact .links2{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-weight:600}
+#contact .links2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px;font-weight:600}
+#cp{font:700 14px/1 Inter;background:#fff;color:var(--dk);border:2px solid var(--dk);box-shadow:3px 3px 0 var(--dk);padding:8px 12px;min-height:36px;cursor:pointer}
+#cp:active{transform:translate(3px,3px);box-shadow:none}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--dk);color:#fff;border:3px solid var(--sun);box-shadow:5px 5px 0 var(--sun);padding:12px 18px;font-weight:700;z-index:10;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}footer a{color:var(--sun);font-weight:600}
 footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 </style>
 <div class="hz" aria-hidden="true"></div>
@@ -296,11 +305,12 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
   <div>
     <h2>Let's talk</h2>
     <p>Internships, collaborations, chess, or something you want built. LinkedIn is the fastest way to reach me.</p>
-    <div class="links2"><a href="mailto:canyoudigitnipun@gmail.com">canyoudigitnipun@gmail.com</a><a href="https://github.com/nipuncanyou">GitHub</a><a href="https://ratings.fide.com/profile/88122433">FIDE profile</a></div>
+    <div class="links2"><a href="mailto:canyoudigitnipun@gmail.com">canyoudigitnipun@gmail.com</a><button id="cp" type="button">Copy email</button><a href="https://github.com/nipuncanyou">GitHub</a><a href="https://ratings.fide.com/profile/88122433">FIDE profile</a></div>
   </div>
   <a class="btn" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me on LinkedIn</a>
 </div></section>
-<footer>Nipun Anand, New Delhi</footer>
+<footer><span>Nipun Anand, New Delhi</span><a href="#top">Back to move one ↑</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -322,7 +332,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const
 
 
 const P=[
- {k:'ssl',r:'Operations intern, Masters\' Union',t:'School Sports League',d:'Helping run operations for the league Masters\' Union started: 50 schools, about 1,500 students and 10 sports, competing in Bengaluru from 9 to 12 January 2027 for the Baton of Pride.',l:'Visit schoolsportsleague.org',u:'https://schoolsportsleague.org'},
+ {k:'ssl',r:'Operations intern, Masters\' Union',t:'School Sports League',d:'Running operations for the founding edition: 50 of India\'s top schools, 10 sports and about 1,500 students at the Centre for Sports Excellence, Bengaluru, 9 to 12 January 2027. One Baton of Pride.',l:'Visit schoolsportsleague.org',u:'https://schoolsportsleague.org'},
  {k:'strr',r:'Founder',t:'STRR',d:'My coffee brand. The first product is Odd Hour, a 200 ml pouch of Arabica coffee concentrate you mix with milk or water at home.',l:'Shop at strr.in',u:'https://strr.in'},
  {k:'fide',r:'Research report',t:'Where FIDE Ratings Miss',d:'Tested FIDE\'s rating table against 1,510,378 classical games from 12 seasons. It overstates rating gaps by about 20%, juniors come out about 50 points underrated, and every fix I tested beat plain ratings in 11 of 11 seasons. Independent, not peer reviewed.',l:'Read the report',u:'https://nipuncanyou.github.io/fide-rating-research/report/'},
  {k:'muif',r:'Investment Team Representative',t:'MUIF',d:'The Masters\' Union Investment Fund. I research stocks and ETFs on the university\'s Bloomberg Terminals, review the portfolio and design the newsletter, Paisa & Perspective.',l:'MUIF on LinkedIn',u:'https://www.linkedin.com/search/results/companies/?keywords=Masters%27%20Union%20Investment%20Fund'},
@@ -380,6 +390,8 @@ const targets=[...document.querySelectorAll('h2,#stats,#ways,#results,#jobs,#chs
 if(RM||!('IntersectionObserver' in window))targets.forEach(t=>t.classList.add('on'));
 else{const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});targets.forEach(t=>ob.observe(t))}
 {const bar=$('bar');let tk=0;const up=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?(scrollY/h).toFixed(4):0)};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});up()}
+{const t=$('toast');let h;const say=m=>{t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),2200)};
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('canyoudigitnipun@gmail.com');say('Copied. Your move.')}catch(e){say('Couldn\'t copy. It\'s canyoudigitnipun@gmail.com')}})}
 }
 </script>
 </body>
