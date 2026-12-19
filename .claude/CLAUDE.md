@@ -9,13 +9,13 @@ Single-file static site served by GitHub Pages from this repo (`main` branch). E
 ## Page structure (top to bottom)
 1. Sticky nav with "Message me" (LinkedIn) and a red scroll-progress bar
 2. Hero: name, "I keep asking why.", live board playing the Ruy Lopez (8 moves) beside a scoresheet, ends on "Your move." and loops
-3. What I'm building: 4 rows linking out: School Sports League (schoolsportsleague.org), STRR (strr.in), Where FIDE Ratings Miss (report), MUIF (LinkedIn search link until the real page URL is known)
+3. What I'm building: 4 rows linking out: School Sports League (schoolsportsleague.org), STRR (strr.in), Where FIDE Ratings Miss (report), MUIF (linkedin.com/company/masters-union-investment-fund)
 4. Figures band: 2,800+ cups of STRR sold, top 0.1% Chess.com, 1 of 6 from 350+ for MUIF, AIM
 5. How I think: 4 points
 6. Chess first: Arena titles, FIDE rating chart (1452 > 1692 > 1697), results table, Chess Cards link
 7. Moves I've made: expandable work history, newest first (setup / what I did / what came of it). Fund manager and copywriter are starred as proudest.
 8. Off the board: why Masters' Union, pickleball
-9. Contact: "Your move.", LinkedIn, copy-email button
+9. Contact: "Your move.", LinkedIn, copy-email button, GitHub, FIDE profile, STRR on Instagram (@strr.coffee)
 
 Content lives in JS arrays near the bottom of `index.html`: `P` (projects), `S` (figures), `W` (how I think), `R` (rating points), `RS` (results), `J` (work history).
 
@@ -28,8 +28,6 @@ Content lives in JS arrays near the bottom of `index.html`: `P` (projects), `S` 
 - School Sports League copy follows the SSL Copy Bible: "the founding edition", "50 of India's top schools", "Centre for Sports Excellence, Bengaluru", 9 to 12 January 2027, "Baton of Pride".
 
 ## Open items
-- MUIF LinkedIn page URL (currently a LinkedIn search link)
-- STRR Instagram link
 - School Sports League internship start date
 - Portfolio wording: resume says seven figures; Nipun has mentioned eight across three clients. Use seven unless he confirms with a figure.
 
