@@ -4,268 +4,366 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nipun Anand</title>
-<meta name="claude:search" content="A personal page for a student builder, investor and competitive chess player. A live chessboard plays out an opening beside his name, followed by what he is building, key figures, how he thinks, his chess record as a scoresheet, an expandable work history and contact details. Clean editorial style on white with a green and cream chessboard and a red accent, like a chess club bulletin or a personal portfolio.">
+<meta name="claude:search" content="A personal page for a student builder, investor and competitive chess player. It shows what he is building, his chess record and rating path, research on chess ratings, work history, a year-by-year timeline and how to reach him. Bold square-edged poster style on a cobalt ground with an animated yellow and orange chessboard, like a personal portfolio or about-me site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121411);--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#5b5d58,#a3a59e);--rule:light-dark(#dcdcd6,#2c2f2a);--red:light-dark(#d6301f,#ff6a53);--felt:light-dark(#2f4a2c,#1d2e1b);--lite:#eeeed2;--dark:#769656;--tint:light-dark(#f4f6ee,#1a1e18)}
+:root{color-scheme:light dark;--bg:light-dark(#2a3cf5,#141c8a);--ink:#fff;--paper:light-dark(#fff,#0f1350);--pk:light-dark(#11143a,#eef0ff);--sun:#ffd84d;--tan:#ff6b2c;--soft:light-dark(#e9ecff,#cfd5ff);--dk:#11143a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(36px,5vw,56px)}
-a{color:inherit;text-underline-offset:3px}
-.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
-.in{max-width:1180px;margin:0 auto}
-.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn i{font-style:normal;transition:transform .2s}.btn:hover i{transform:translateX(4px)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.js .fx{opacity:0;transform:translateY(22px)}
-.fx.on{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .fx{opacity:1;transform:none}html{scroll-behavior:auto}}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(38px,6.5vw,76px);font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+h3{font-stretch:85%}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:2px solid currentColor;box-shadow:4px 4px 0 currentColor;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 currentColor}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 currentColor}
+.hz{height:22px;background:repeating-linear-gradient(115deg,var(--dk) 0 10px,var(--sun) 10px 20px) 0 0/46px 22px;animation:hzm 2.4s linear infinite}
+@keyframes hzm{to{background-position:46px 0}}
+.bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(var(--p,0));z-index:9}
+h2.on{animation:hd .8s cubic-bezier(.2,.8,.2,1) both}@keyframes hd{from{clip-path:inset(0 100% 0 0);transform:translateX(-24px)}to{clip-path:inset(0 -5% -10% 0)}}
+.on>.it{animation:it .65s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*90ms)}@keyframes it{from{transform:translateY(34px) rotate(-3deg);opacity:0}}
+.on>.sl{animation:sl .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.js .wait:not(.on) *{animation-play-state:paused!important}
+.js :not(.on)>.it,.js :not(.on)>.sl{opacity:0}
+.js h2:not(.on){opacity:0}
+@media (prefers-reduced-motion:reduce){.js :not(.on)>.it,.js :not(.on)>.sl{opacity:1}.js h2:not(.on){opacity:1}}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@keyframes rise{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 25%}@keyframes rv{from{transform:translateY(40px)}}.card.rv{animation-name:rc}@keyframes rc{from{transform:translateY(48px) rotate(-4deg)}}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--p,0));z-index:9}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--rule)}
-nav b{font:400 22px/1 Gloock,serif;white-space:nowrap}
-nav .rt{display:flex;align-items:center;gap:26px}
-nav .links{display:flex;gap:24px}
-nav .links a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0;transition:color .2s}
-nav .links a:hover{color:var(--ink)}
-nav .go{font-size:15px;min-height:40px;padding:0 16px}
-@media(max-width:620px){nav .links{display:none}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);border-bottom:2px solid rgba(255,255,255,.2)}
+nav b{font-family:Archivo;font-weight:900;font-size:20px;white-space:nowrap}
+nav .links{display:flex;gap:20px;overflow-x:auto}
+nav .links a{text-decoration:none;font-weight:600;white-space:nowrap;padding:10px 0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 3px no-repeat;transition:background-size .25s}
+nav .links a:hover{background-size:100% 3px}
+nav .rt{display:flex;align-items:center;gap:20px;min-width:0}
+nav .go{flex:none;background:var(--sun);color:var(--dk);font-weight:700;font-size:14px;text-decoration:none;padding:9px 14px;border:2px solid var(--dk);box-shadow:3px 3px 0 var(--dk);transition:transform .15s,box-shadow .15s}
+nav .go:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--dk)}nav .go:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--dk)}
+@media(max-width:560px){nav .links{display:none}}
 </style>
 <div class="bar" id="bar" aria-hidden="true"></div><span id="top"></span>
-<nav><b>Nipun Anand</b><div class="rt"><div class="links"><a href="#building">Building</a><a href="#chess">Chess</a><a href="#work">Moves</a><a href="#contact">Contact</a></div><a class="btn solid go" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me</a></div></nav>
+<nav><b>Nipun Anand</b><div class="rt"><div class="links scroll"><a href="#building">Building</a><a href="#chess">Chess</a><a href="#work">Moves</a><a href="#contact">Contact</a></div><a class="go" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me</a></div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:center;padding-top:clamp(40px,6vw,88px)}
-.hero .kick{font-size:15px;color:var(--mute);margin:0 0 18px}
-.hero h1{font-size:clamp(56px,9vw,120px);line-height:.95}
-.hero .why{font:400 clamp(26px,3vw,36px)/1.15 Gloock,serif;margin:18px 0 0}
-.hero .why span{color:var(--red)}
-.hero p.lede{font-size:18px;color:var(--mute);max-width:42ch;margin:24px 0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero>div:first-child>*:not(h1){animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .w{display:block;animation:wd .8s cubic-bezier(.3,1.5,.5,1) both}
+.hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s,1.6s}
+.hero h1 em.w{display:inline-block;transform-origin:20% 80%;animation:wd .8s cubic-bezier(.3,1.5,.5,1) .24s both,wig 4.5s 2s ease-in-out infinite}
+@keyframes wd{from{transform:translateY(70%) rotate(-7deg);opacity:0}}
+@keyframes wig{0%,86%,100%{transform:none}90%{transform:rotate(-4deg)}94%{transform:rotate(3deg)}}
+.hero>div:first-child>*:nth-child(2){animation-delay:.1s}.hero>div:first-child>*:nth-child(3){animation-delay:.2s}.hero>div:first-child>*:nth-child(4){animation-delay:.3s}.hero>div:first-child>*:nth-child(5){animation-delay:.4s}
+.hero .hi{font:800 clamp(18px,2vw,22px)/1.2 Archivo;color:var(--sun);margin:0 0 10px}
+.hero h1{font-size:clamp(54px,9.5vw,128px);font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+.hero h1 em{text-shadow:6px 6px 0 var(--dk)}
+header{position:relative;overflow:hidden}
+.spk{position:absolute;color:var(--sun);font-size:22px;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
+.hero h1 em{font-style:italic;color:var(--sun)}
+.hero p.lede{font-size:clamp(18px,2vw,22px);max-width:36ch;margin:22px 0 26px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tags span{border:2px solid rgba(255,255,255,.45);padding:5px 12px;font-weight:600;font-size:14px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.bw{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:stretch}
-.board{position:relative;aspect-ratio:1;container-type:inline-size;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);box-shadow:0 30px 60px -30px rgba(20,30,15,.45)}
-.board>i{position:relative}.board>i.l{background:var(--lite)}.board>i.d{background:var(--dark)}
-.board>i.hl{box-shadow:inset 0 0 0 999px rgba(255,214,0,.38)}
-.board>i small{position:absolute;z-index:2;font:500 10px/1 'Geist Mono',monospace;opacity:.75}
-.board>i small.f{right:3px;bottom:3px}.board>i small.r{left:3px;top:3px}
-.board>i.l small{color:var(--dark)}.board>i.d small{color:var(--lite)}
-.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;display:grid;place-items:center;font:400 9.2cqw/1 'Noto Sans Symbols 2',serif;transition:transform .7s cubic-bezier(.45,.05,.2,1);will-change:transform;user-select:none}
-.pc.w{color:#fbfbf6;-webkit-text-stroke:.9px #1b1b1b;paint-order:stroke fill;text-shadow:0 2px 1px rgba(0,0,0,.25)}
-.pc.b{color:#1b1b1b;text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.sheet{border:1px solid var(--rule);padding:14px 14px 10px;display:flex;flex-direction:column}
-.sheet b{font:400 18px/1.1 Gloock,serif;margin-bottom:4px}
-.sheet .op{font-size:13px;color:var(--mute);margin-bottom:12px}
-.sheet ol{list-style:none;margin:0;padding:0;font:400 14px/1.9 'Geist Mono',monospace}
-.sheet li{display:grid;grid-template-columns:22px 1fr 1fr;gap:4px}
-.sheet li span{transition:color .3s,background .3s;padding:0 4px}
-.sheet li span.now{background:var(--red);color:#fff}
-.sheet li span.done{color:var(--ink)}.sheet li span{color:var(--rule)}
-.sheet li em{font-style:normal;color:var(--mute)}
-.sheet .end{margin-top:auto;font-size:13px;color:var(--red);min-height:1.6em;padding-top:10px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}}
-@media(max-width:560px){.bw{grid-template-columns:1fr}.sheet ol{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}}
+.cta .main{background:var(--sun);color:var(--dk);border-color:var(--sun)}
+.cta .main{box-shadow:4px 4px 0 var(--dk)}.cta .main:hover{box-shadow:6px 6px 0 var(--dk)}.cta .main:active{box-shadow:0 0 0 var(--dk)}
+.art{position:relative;aspect-ratio:1;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.stk{position:absolute;left:-2%;top:0;z-index:3;background:#fff;color:var(--dk);border:3px solid var(--dk);box-shadow:5px 5px 0 var(--dk);padding:8px 14px;font:900 22px/1 Archivo;font-stretch:78%;text-transform:uppercase;text-decoration:none;rotate:-8deg;animation:stk .6s 1.5s cubic-bezier(.3,1.8,.5,1) both;transition:rotate .2s}
+.stk:hover{rotate:0deg;background:var(--sun)}
+@keyframes stk{from{transform:scale(0) rotate(30deg)}}
+.board{position:absolute;inset:6% 0 0 6%;display:grid;grid-template-columns:repeat(8,1fr);border:6px solid var(--dk);box-shadow:18px 18px 0 var(--tan);transform:rotate(-4deg);animation:sw 1s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes sw{from{transform:translateY(40px) rotate(-16deg) scale(.86);box-shadow:0 0 0 var(--tan)}}
+.board i{display:grid;place-items:center;font:700 clamp(9px,1.1vw,13px)/1.1 Inter;color:var(--dk);text-align:center;padding:2px;animation:pop .45s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(var(--d)*14ms)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.board i.d{background:var(--tan)}.board i.l{background:var(--sun)}
+.board i.hot{background:#fff;box-shadow:inset 0 0 0 3px var(--dk)}
+.board i{transition:transform .15s,background .15s}
+.board i:not(.hot):hover{background:#fff;transform:scale(.88)}
+.board a{display:grid;place-items:center;width:100%;height:100%;text-decoration:none;color:var(--dk)}
+.board i.hot:hover{background:var(--dk);transform:translate(-3px,-3px);box-shadow:4px 4px 0 #fff}
+.board i.hot:hover a{color:var(--sun)}
+.kn{position:absolute;width:12.5%;height:12.5%;top:0;left:0;pointer-events:none;transition:transform .55s cubic-bezier(.4,1.6,.5,1);z-index:2}
+.kn svg{width:78%;height:78%;margin:11%;filter:drop-shadow(3px 3px 0 rgba(17,20,58,.4))}
+.king{position:absolute;right:4%;bottom:2%;width:38%;filter:drop-shadow(10px 10px 0 rgba(17,20,58,.35));animation:drop 1s .9s cubic-bezier(.3,1.4,.5,1) both,bob 4s 2s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.art{max-width:460px;width:100%;margin:0 auto}}
 </style>
-<header class="band" style="padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(48px,6vw,96px)"><div class="in hero">
+<header class="band"><span class="spk" style="top:12%;left:46%">✦</span><span class="spk" style="top:78%;left:3%;animation-delay:1s">✦</span><span class="spk" style="top:8%;right:6%;animation-delay:2s;font-size:14px">✦</span><span class="spk" style="bottom:10%;left:42%;animation-delay:.5s;font-size:14px">✦</span><div class="in hero">
   <div>
-    <p class="kick fx">Delhi. Masters' Union, Technology and Business Management, class of 2030.</p>
-    <h1 class="fx" style="--d:.08s">Nipun Anand</h1>
-    <p class="why fx" style="--d:.16s">I keep asking <span>why.</span></p>
-    <p class="lede fx" style="--d:.24s">I build, invest, organise and play chess, and I like testing how the rules behind things actually work.</p>
-    <div class="cta fx" style="--d:.32s"><a class="btn solid" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me on LinkedIn <i>→</i></a><a class="btn" href="#building">What I'm building</a></div>
+    <p class="hi">Hey, I'm Nipun.</p>
+    <h1><span class="w">I keep</span><span class="w">asking</span><em class="w">why.</em></h1>
+    <p class="lede">I build, invest, organise and play chess, and I like testing how the rules behind things actually work. First year at Masters' Union, Technology and Business Management, class of 2030.</p>
+    <div class="cta"><a class="btn main" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me on LinkedIn</a><a class="btn" href="#building">See what I'm building</a></div>
   </div>
-  <div class="bw fx" style="--d:.2s">
-    <div class="board" id="board" role="img" aria-label="A chessboard playing the first eight moves of the Ruy Lopez"></div>
-    <div class="sheet" aria-hidden="true"><b>Scoresheet</b><span class="op">Ruy Lopez, closed</span><ol id="moves"></ol><span class="end" id="end"></span></div>
+  <div class="art" id="art" aria-label="Illustrated chessboard with a white king; highlighted squares name chess, research, STRR, Chess Cards, MUIF and School Sports League">
+    <a class="stk" href="#contact">Your move</a>
+    <div class="board" id="board"></div>
+    <svg class="king" viewBox="0 0 120 200" aria-hidden="true">
+      <rect x="54" y="4" width="12" height="34" fill="#fff" stroke="#11143a" stroke-width="4"/>
+      <rect x="42" y="15" width="36" height="12" fill="#fff" stroke="#11143a" stroke-width="4"/>
+      <path d="M30 70 C30 44 90 44 90 70 C90 86 80 92 78 98 L42 98 C40 92 30 86 30 70Z" fill="#fff" stroke="#11143a" stroke-width="4"/>
+      <path d="M60 50 C76 52 84 62 84 72 C84 82 78 88 76 94 L64 94 C70 84 72 66 60 50Z" fill="#d9ddff"/>
+      <rect x="34" y="98" width="52" height="12" fill="#fff" stroke="#11143a" stroke-width="4"/>
+      <path d="M40 110 L80 110 L88 166 L32 166Z" fill="#fff" stroke="#11143a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M66 110 L80 110 L88 166 L74 166Z" fill="#d9ddff"/>
+      <rect x="20" y="166" width="80" height="16" fill="#fff" stroke="#11143a" stroke-width="4"/>
+      <rect x="12" y="182" width="96" height="14" fill="#ffd84d" stroke="#11143a" stroke-width="4"/>
+    </svg>
   </div>
 </div></header>
 
 <style>
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--ink)}
-.sh p{margin:0;color:var(--mute);max-width:46ch;justify-self:end}
-@media(max-width:700px){.sh{grid-template-columns:1fr}.sh p{justify-self:start}}
-.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) 56px;gap:28px;align-items:start;padding:30px 0;border-bottom:1px solid var(--rule);text-decoration:none;position:relative;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
-.row::before{content:'';position:absolute;inset:0 -16px;background:var(--tint);opacity:0;transition:opacity .3s;z-index:-1}
-.row:hover{padding-left:12px}.row:hover::before{opacity:1}
-.row .role{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
-.row h3{font-size:clamp(28px,3.2vw,40px)}
-.row p{margin:4px 0 0;color:var(--mute)}
-.row .ar{justify-self:end;width:48px;height:48px;border:1px solid var(--rule);display:grid;place-items:center;font-size:20px;transition:background .25s,color .25s,border-color .25s,transform .3s}
-.row:hover .ar{background:var(--red);color:#fff;border-color:var(--red);transform:rotate(-45deg)}
-.row .lk{display:block;margin-top:12px;font-size:15px;font-weight:600;color:var(--ink)}
-#projects{position:relative;z-index:0}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) 48px}.row .tx{grid-column:1/-1;grid-row:2}}
+.rank{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));border-block:4px solid var(--dk)}
+.rank i{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.rank i:nth-child(odd){background:var(--sun)}.rank i:nth-child(even){background:var(--tan)}
+.rank svg{width:62%;height:62%;filter:drop-shadow(3px 3px 0 rgba(17,20,58,.45))}
+.rank.go .p{animation:march .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k)*70ms)}
+@keyframes march{from{transform:translateY(-120%) rotate(-12deg);opacity:0}}
+.rank .q{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.rank.go .pr .p{animation:march .6s calc(var(--k)*70ms) both,out .3s 2.2s forwards}
+.rank.go .pr .q{animation:qin .6s 2.4s cubic-bezier(.3,1.8,.5,1) forwards}
+.rank.go .pr{animation:flash .5s 2.3s}
+@keyframes out{to{transform:scale(0);opacity:0}}
+@keyframes qin{from{transform:scale(0) rotate(-30deg);opacity:1}to{transform:none;opacity:1}}
+@keyframes flash{50%{background:#fff}}
+@media(max-width:600px){.rank{grid-template-columns:repeat(8,minmax(0,1fr))}.rank i:nth-child(n+9){display:none}.rank i:nth-child(16n+0){}}
+@media (prefers-reduced-motion:reduce){.rank .pr .p{opacity:0}.rank .pr .q{opacity:1}}
+</style>
+<div class="rank" id="rank" aria-hidden="true"></div>
+
+
+<style>
+#building{background:var(--paper);color:var(--pk)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:40px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{padding:26px;display:flex;flex-direction:column;gap:10px;color:var(--dk);border:3px solid var(--dk);box-shadow:8px 8px 0 var(--dk);rotate:-1.2deg;transition:transform .2s,box-shadow .2s,rotate .2s}
+.card:nth-child(even){rotate:1deg}
+.card:hover{rotate:0deg;transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--dk)}
+.card .role{font-weight:600;font-size:14px;border-bottom:2px solid var(--dk);padding-bottom:8px}
+.card h3{font-size:26px;font-weight:900}
+.card p{margin:0}
+.card .go{font-weight:600;margin-top:auto;padding-top:8px;text-decoration:underline}
+a.card{text-decoration:none}
+a.card:hover .go{text-decoration-thickness:3px}
+.card .go{transition:letter-spacing .2s}a.card:hover .go{letter-spacing:.02em}
+.c0{background:var(--sun)}.c1{background:var(--tan)}.c2{background:#9fb0ff}.c3{background:#ffb3c7}.c4{background:#fff}.c5{background:#7ee0d0}
 </style>
 <section id="building" class="band"><div class="in">
-  <div class="sh fx"><h2>What I'm building</h2><p>Four things that take most of my week right now.</p></div>
-  <div id="projects"></div>
+  <h2>What I'm building</h2>
+  <div class="grid" id="projects"></div>
 </div></section>
 
 <style>
-.figs{background:var(--felt);color:var(--lite)}
-.figs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.figs .in>div{padding:6px 26px;border-left:1px solid rgba(238,238,210,.25)}
-.figs .in>div:first-child{border-left:0;padding-left:0}
-.figs b{display:block;font:400 clamp(44px,6vw,80px)/1 Gloock,serif}
-.figs span{display:block;margin-top:14px;font-size:15px;color:rgba(238,238,210,.85);max-width:22ch}
-@media(max-width:760px){.figs .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.figs .in>div:nth-child(3){border-left:0;padding-left:0}}
+.stats{background:var(--sun);color:var(--dk)}
+.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 0}
+@media(max-width:700px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats .in>div{padding:8px 14px 8px 16px;border-left:3px solid var(--dk)}
+.stats b{display:block;font:900 clamp(40px,5.2vw,76px)/1 Archivo,sans-serif;font-stretch:72%}
+.stats .in>div{padding-block:14px}
+.stats b::after{content:'';display:block;width:56px;height:6px;background:var(--dk);margin-top:12px;transform-origin:left;animation:grow .8s .5s cubic-bezier(.2,.8,.2,1) both}
+.stats .in>div:hover b{transform:translateY(-4px) rotate(-2deg)}.stats b{transition:transform .2s}
+.stats span{font-weight:600;display:block;margin-top:10px;max-width:24ch}
 </style>
-<section class="band figs"><div class="in" id="stats"></div></section>
+<div class="hz" aria-hidden="true"></div>
+<section class="band stats"><div class="in rv wait" id="stats"></div></section>
 
 <style>
-.think .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,6vw,96px)}
-.think h2+p{color:var(--mute);margin:16px 0 0;max-width:30ch}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
-.ways h3{font-size:26px;margin-bottom:10px;display:flex;gap:12px;align-items:baseline}
-.ways h3 span{font:400 26px/1 'Noto Sans Symbols 2',serif;color:var(--red)}
-.ways p{margin:0;color:var(--mute)}
-@media(max-width:780px){.think .in,.ways{grid-template-columns:1fr}}
+.think .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.think h2+p{color:var(--soft);font-size:18px;margin:18px 0 0;max-width:32ch}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px}
+.ways>div{padding-top:17px;position:relative}
+.ways>div::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sun);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*120ms + .2s)}
+.ways>div:hover h3{color:var(--sun)}.ways h3{transition:color .2s}
+.ways h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.ways p{margin:0;color:var(--soft)}
+@media(max-width:780px){.think .in{grid-template-columns:1fr}}
 </style>
-<section class="band think" style="padding-top:clamp(64px,8vw,120px)"><div class="in">
-  <div class="fx"><h2>How I think</h2><p>Most of this comes from years at the board.</p></div>
-  <div class="ways" id="ways"></div>
+<section class="band think"><div class="in rv">
+  <div><h2>How I think</h2><p>Most of this comes from years at the board.</p></div>
+  <div class="ways wait" id="ways"></div>
 </div></section>
 
 <style>
-#chess{background:var(--tint)}
-.chess{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);margin-top:44px}
-.chess p{margin:0 0 16px;max-width:48ch}
-.titles{list-style:none;padding:0;margin:28px 0;border-top:1px solid var(--rule)}
-.titles li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.titles b{font:400 22px/1 Gloock,serif}
-.titles li:last-child b{color:var(--red)}
-.chart{margin-top:8px}
-.chart svg{width:100%;height:auto;overflow:visible}
-.chart .ln{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:1000;stroke-dashoffset:1000}
-.chart.on .ln{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .2s;stroke-dashoffset:0}
-.chart text{font:500 12px 'Geist Mono',monospace;fill:var(--mute)}
-.chart .v{fill:var(--ink);font-size:13px}
-.chart circle{fill:var(--bg);stroke:var(--red);stroke-width:2.5}
-.chart .gl{stroke:var(--rule)}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font:500 13px 'Geist Mono',monospace;color:var(--mute);padding:0 0 10px;border-bottom:1px solid var(--ink)}
-td{padding:16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-td:first-child{font:400 28px/1 Gloock,serif;width:84px}
-td .pc2{font:400 22px/1 'Noto Sans Symbols 2',serif;color:var(--mute)}
-.cc{font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px}
-.cc:hover{color:var(--red)}
-@media(max-width:860px){.chess{grid-template-columns:1fr}}
+#chess{background:var(--tan);color:var(--dk)}
+.chess{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.chess p{font-size:18px;max-width:46ch}
+.lad{display:grid;gap:8px;max-width:460px;margin-top:26px}
+.lad div{width:var(--h);background:#fff;border:3px solid var(--dk);box-shadow:5px 5px 0 var(--dk);padding:10px 14px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;white-space:nowrap;transform-origin:left;animation:up .8s cubic-bezier(.3,1.3,.5,1) both}
+.lad div:nth-child(2){animation-delay:.15s}.lad div:nth-child(3){animation-delay:.3s;background:var(--sun)}
+.lad b{font:900 26px/1 Archivo;font-stretch:75%;min-width:2.4ch}
+@keyframes up{from{transform:scaleX(0)}}
+@media(max-width:520px){.lad div{width:100%}}
+.cc{font-weight:800;background:#fff;padding:1px 8px;border:2px solid var(--dk);box-shadow:3px 3px 0 var(--dk);text-decoration:none;white-space:nowrap;display:inline-block;transition:transform .15s,box-shadow .15s}.cc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--dk)}
+.path{margin-top:30px;display:grid;gap:10px;max-width:460px}
+.path div{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-weight:600}
+.path s{display:block;height:22px;background:var(--dk);text-decoration:none;transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.res li{background:#fff;border:3px solid var(--dk);box-shadow:5px 5px 0 var(--dk);padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;transition:transform .2s}
+.res li:hover{transform:translateX(6px)}
+.res li::after{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.res li:hover::after{transform:translateY(-8px) rotate(12deg)}
+.res li b{font:900 28px/1 Archivo;font-stretch:75%;min-width:2.6ch}
+.res li::after{content:attr(data-p);font-size:30px;line-height:1;grid-column:3}
+.res li{grid-template-columns:auto 1fr auto}
+@media(max-width:780px){.chess{grid-template-columns:1fr}}
 </style>
-<section id="chess" class="band"><div class="in">
-  <div class="sh fx"><h2>Chess first</h2><p>FIDE-rated since 2022, ID 88122433. School team captain from 2023 to 2026.</p></div>
-  <div class="chess">
-    <div class="fx">
-      <p>Online I hold all three Chess.com Arena titles. Over the board, my FIDE rating climbed from 1452 to a peak of 1697 in nine months.</p>
-      <p>I also build things for chess players. <a class="cc" href="https://nipuncanyou.github.io/ChessFutcards/">Chess Cards</a> turns any Lichess or Chess.com username into a player card, with stats computed from real rated games.</p>
-      <ul class="titles"><li><b>ACM</b><span>Arena Candidate Master</span></li><li><b>AFM</b><span>Arena FIDE Master</span></li><li><b>AIM</b><span>Arena International Master</span></li></ul>
-      <div class="chart" id="chart" aria-label="FIDE rating: 1452 in April 2024, 1692 in December 2024, 1697 in January 2025"><svg id="csvg"></svg></div>
-    </div>
-    <div class="fx" style="--d:.1s"><table><thead><tr><th>Result</th><th>Event</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="hz" aria-hidden="true"></div>
+<section id="chess" class="band"><div class="in chess rv wait" id="chs">
+  <div>
+    <h2>Chess first</h2>
+    <p>FIDE-rated since 2022 (ID 88122433) and school team captain from 2023 to 2026. Online I hold all three Chess.com Arena titles, up to Arena International Master.</p>
+    <p>I also build things for chess players. <a class="cc" href="https://nipuncanyou.github.io/ChessFutcards/">Chess Cards</a> turns any Lichess or Chess.com username into a player card, with stats computed from real rated games.</p>
+    <div class="lad" aria-label="Chess.com Arena titles"><div style="--h:72%"><b>ACM</b>Arena Candidate Master</div><div style="--h:86%"><b>AFM</b>Arena FIDE Master</div><div style="--h:100%"><b>AIM</b>Arena International Master</div></div>
+    <div class="path" id="path" aria-label="FIDE rating path"></div>
   </div>
+  <ul class="res" id="results"></ul>
 </div></section>
 
 <style>
-#work .list{margin-top:8px}
-.job{border-bottom:1px solid var(--rule)}
-.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px;gap:24px;align-items:center;padding:24px 0;min-height:48px;transition:padding .3s cubic-bezier(.2,.7,.2,1)}
+#work h2+p{color:var(--soft);font-size:18px;margin:14px 0 0;max-width:52ch}
+#work .list{margin-top:36px;display:grid;gap:22px}
+.job{background:#fff;color:var(--dk);border:3px solid var(--dk);box-shadow:7px 7px 0 var(--dk);rotate:var(--t,0deg);transition:rotate .2s,transform .2s,box-shadow .2s;position:relative}
+.job:nth-child(odd){--t:-.35deg}.job:nth-child(even){--t:.35deg}
+.job:hover,.job[open]{rotate:0deg;transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--dk)}
+.job.gold{background:#ffc21a}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 44px;gap:18px;align-items:center;padding:18px 20px;min-height:44px}
 .job summary::-webkit-details-marker{display:none}
-.job summary:hover{padding-left:10px}
-.job .when{color:var(--mute)}
-.job h3{font-size:clamp(24px,2.6vw,32px)}
-.job .sub{display:block;margin-top:6px;color:var(--mute);font-size:15px}
-.job .gold{display:inline-block;margin-left:10px;font:600 12px/1 Geist,sans-serif;color:var(--red);vertical-align:middle;letter-spacing:.02em}
-.job.pr h3::before{content:'★ ';color:var(--red)}
-.job .pm{width:40px;height:40px;border:1px solid var(--rule);display:grid;place-items:center;font-size:20px;justify-self:end;transition:transform .3s,background .3s,color .3s}
-.job[open] .pm{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.job .more{display:grid;grid-template-columns:minmax(0,190px) repeat(3,minmax(0,1fr));gap:24px;padding:0 0 30px}
-.job .more::before{content:''}
-.job[open] .more>div{animation:op .5s cubic-bezier(.2,.7,.2,1) backwards}
-.job[open] .more>div:nth-child(3){animation-delay:.06s}.job[open] .more>div:nth-child(4){animation-delay:.12s}
-@keyframes op{from{opacity:0;transform:translateY(-8px)}}
-.job .more b{display:block;font:500 13px 'Geist Mono',monospace;color:var(--red);margin-bottom:6px}
-.job .more p{margin:0;font-size:16px}
-@media(max-width:760px){.job summary{grid-template-columns:minmax(0,1fr) 44px}.job .when{grid-column:1/-1}.job .more{grid-template-columns:1fr}.job .more::before{display:none}}
+.job summary:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.job .when{font-weight:600;font-size:14px}
+.job h3{font-size:22px;font-weight:900;font-stretch:80%}
+.job .sub{display:block;margin-top:4px;font-size:15px}
+.job .pm{width:40px;height:40px;border:3px solid var(--dk);display:grid;place-items:center;font:900 24px/1 Archivo;background:var(--sun);transition:transform .25s;justify-self:end}
+.job.gold .pm{background:#fff}
+.job[open] .pm{transform:rotate(45deg)}
+.job .star{position:absolute;top:-14px;right:70px;background:var(--dk);color:#ffc21a;font:900 14px/1 Archivo;font-stretch:80%;text-transform:uppercase;padding:6px 10px;rotate:3deg}
+.job .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:4px 20px 22px;border-top:3px dashed var(--dk);margin:0 20px;padding-inline:0;padding-top:18px;animation:op .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes op{from{transform:translateY(-10px);opacity:0}}
+.job .more b{display:block;font:900 15px/1.1 Archivo;font-stretch:80%;text-transform:uppercase;margin-bottom:6px}
+.job .more p{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:700px){.job summary{grid-template-columns:minmax(0,1fr) 44px}.job .when{grid-column:1/-1}.job .more{grid-template-columns:1fr}.job .star{right:16px}}
 </style>
 <section id="work" class="band"><div class="in">
-  <div class="sh fx"><h2>Moves I've made</h2><p>Newest first. Open any one for the setup, what I did and what came of it. Starred ones are the work I'm proudest of.</p></div>
+  <h2>Moves I've made</h2>
+  <p>Newest first. Tap any one to see the setup, what I did and what came of it. The gold ones are the work I'm proudest of.</p>
   <div class="list" id="jobs"></div>
 </div></section>
 
 <style>
-#off{background:var(--felt);color:var(--lite)}
-#off .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+#off{background:var(--tan);color:var(--dk)}
+#off .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
 #off h2{grid-column:1/-1}
-#off h3{font-size:30px;margin-bottom:14px}
-#off p{margin:0 0 14px;color:rgba(238,238,210,.88)}
+#off h3{font-size:26px;font-weight:900;margin-bottom:10px}
+#off p{margin:0 0 12px;font-size:17px}
+#off .box{border:3px solid var(--dk);background:#fff;padding:24px;box-shadow:8px 8px 0 var(--dk);rotate:-.8deg}
+#off .box+.box{rotate:1.2deg;align-self:start}
+#off ul{margin:0;padding-left:18px}
+#off li{margin-bottom:6px}
 @media(max-width:780px){#off .in{grid-template-columns:1fr}}
 </style>
-<section id="off" class="band"><div class="in">
-  <h2 class="fx">Off the board</h2>
-  <div class="fx"><h3>Why Masters' Union</h3>
+<section id="off" class="band"><div class="in rv">
+  <h2>Off the board</h2>
+  <div class="box">
+    <h3>Why Masters' Union</h3>
     <p>I sat IPMAT in class 12 and got interview calls from every IIM that runs its five-year programme through it. I also got into SRCC, and scored in the 99th percentile in CUET General Aptitude and English.</p>
-    <p>I picked Masters' Union because I wanted to be building and investing from the first week. Within four months I was on the investment fund and running operations for a national school league.</p></div>
-  <div class="fx" style="--d:.1s"><h3>Pickleball</h3><p>When I'm not at a board or a laptop, I'm usually on a pickleball court somewhere in Pitampura or Rohini.</p></div>
+    <p>I picked Masters' Union because I wanted to be building and investing from the first week. Within four months I was on the investment fund and running operations for a national school league.</p>
+  </div>
+  <div class="box">
+    <h3>Pickleball</h3>
+    <p>When I'm not at a board or a laptop, I'm usually on a pickleball court somewhere in Pitampura or Rohini.</p>
+  </div>
 </div></section>
 
 <style>
-#contact h2{font-size:clamp(56px,10vw,140px);line-height:.92}
-#contact .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
-#contact p{color:var(--mute);margin:0 0 24px;max-width:40ch}
-.links2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px}
-#cp{font:500 14px Geist,sans-serif;background:none;color:var(--ink);border:1px solid var(--rule);padding:8px 12px;min-height:36px;cursor:pointer}
-#cp:hover{border-color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:500;z-index:10;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s;pointer-events:none}
+#contact{background:var(--sun);color:var(--dk)}
+#contact .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+#contact p{font-size:18px;margin:14px 0 0;max-width:40ch}
+#contact .btn{background:var(--dk);color:#fff;border-color:var(--dk)}
+#contact .btn:hover{box-shadow:5px 5px 0 var(--tan)}
+#contact .btn{animation:nudge 5s 1s ease-in-out infinite}
+@keyframes nudge{0%,88%,100%{rotate:0deg}92%{rotate:-3deg}96%{rotate:2deg}}
+#contact .links2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px;font-weight:600}
+#cp{font:700 14px/1 Inter;background:#fff;color:var(--dk);border:2px solid var(--dk);box-shadow:3px 3px 0 var(--dk);padding:8px 12px;min-height:36px;cursor:pointer}
+#cp:active{transform:translate(3px,3px);box-shadow:none}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--dk);color:#fff;border:3px solid var(--sun);box-shadow:5px 5px 0 var(--sun);padding:12px 18px;font-weight:700;z-index:10;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px max(5vw,16px);border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
-@media(max-width:780px){#contact .in{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}footer a{color:var(--sun);font-weight:600}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 </style>
+<div class="hz" aria-hidden="true"></div>
 <section id="contact" class="band"><div class="in">
-  <h2 class="fx">Your move.</h2>
-  <div class="fx" style="--d:.1s">
+  <div>
+    <h2>Let's talk</h2>
     <p>Internships, collaborations, chess, or something you want built. LinkedIn is the fastest way to reach me.</p>
-    <a class="btn solid" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me on LinkedIn <i>→</i></a>
-    <div class="links2"><a href="mailto:canyoudigitnipun@gmail.com">canyoudigitnipun@gmail.com</a><button id="cp" type="button">Copy email</button><a href="https://github.com/nipuncanyou">GitHub</a><a href="https://ratings.fide.com/profile/88122433">FIDE profile</a></div>
+    <div class="links2"><a href="mailto:canyoudigitnipun@gmail.com">canyoudigitnipun@gmail.com</a><button id="cp" type="button">Copy email</button><a href="https://github.com/nipuncanyou">GitHub</a><a href="https://ratings.fide.com/profile/88122433">FIDE profile</a><a href="https://www.instagram.com/strr.coffee/">STRR on Instagram</a></div>
   </div>
+  <a class="btn" href="https://www.linkedin.com/in/nipun-anand-3a231121a">Message me on LinkedIn</a>
 </div></section>
 <footer><span>Nipun Anand, New Delhi</span><a href="#top">Back to move one ↑</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-document.documentElement.classList.add('js');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const hot={2:['Chess','#chess'],13:['FIDE paper','#p-fide'],27:['STRR','#p-strr'],36:['Chess Cards','https://nipuncanyou.github.io/ChessFutcards/'],53:['MUIF','#p-muif'],58:['SSL','#p-ssl']};
+let b='';for(let i=0;i<64;i++){const r=i>>3,c=i&7,h=hot[i],cls=h?'hot':((r+c)%2?'d':'l');b+=`<i class="${cls}" style="--d:${r+c*7}">${h?`<a href="${h[1]}">${esc(h[0])}</a>`:''}</i>`}
+b+='<div class="kn" id="kn" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 36h22v-4H10zM12 31h18c0-7-3-10-3-15 0-6-4-10-10-10l-2-3-2 5-4 6c-1 2 0 4 2 4l4-2c1 3-1 6-3 9z" fill="#fff" stroke="#11143a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="12" r="1.6" fill="#11143a"/></svg></div>';
+$('board').innerHTML=b;
+{const pawn='<svg class="p" viewBox="0 0 40 40"><circle cx="20" cy="11" r="6" fill="#fff" stroke="#11143a" stroke-width="2.5"/><path d="M14 18h12l-2 4c0 4 2 7 5 9H11c3-2 5-5 5-9z" fill="#fff" stroke="#11143a" stroke-width="2.5" stroke-linejoin="round"/><rect x="8" y="31" width="24" height="5" fill="#fff" stroke="#11143a" stroke-width="2.5"/></svg>';
+const queen='<span class="q"><svg viewBox="0 0 40 40" style="width:70%;height:70%"><path d="M8 12l5 12 7-15 7 15 5-12-2 18H10z" fill="#ffd84d" stroke="#11143a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="8" cy="11" r="2.6" fill="#fff" stroke="#11143a" stroke-width="2"/><circle cx="20" cy="7" r="2.6" fill="#fff" stroke="#11143a" stroke-width="2"/><circle cx="32" cy="11" r="2.6" fill="#fff" stroke="#11143a" stroke-width="2"/><rect x="8" y="30" width="24" height="5" fill="#fff" stroke="#11143a" stroke-width="2.5"/></svg></span>';
+const rk=$('rank');let h='';for(let k=0;k<16;k++){const pr=k===5;h+=`<i class="${pr?'pr':''}" style="--k:${k%8}">${pawn}${pr?queen:''}</i>`}rk.innerHTML=h;
+if('IntersectionObserver' in window){const ro2=new IntersectionObserver(es=>{if(es[0].isIntersecting){rk.classList.add('go');ro2.disconnect()}},{threshold:.4});ro2.observe(rk)}else rk.classList.add('go')}
+{const art=$('art');if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.setProperty('--ry',(x*14).toFixed(2)+'deg');art.style.setProperty('--rx',(-y*14).toFixed(2)+'deg')});art.addEventListener('pointerleave',()=>{art.style.setProperty('--ry','0deg');art.style.setProperty('--rx','0deg')})}}
+{const kn=$('kn');let r=7,c=1;const J=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+const place=()=>kn.style.transform=`translate(${c*100}%,${r*100}%)`;place();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const m=J.filter(([a,d])=>r+a>=0&&r+a<8&&c+d>=0&&c+d<8);const [a,d]=m[Math.random()*m.length|0];r+=a;c+=d;place()},1700)}
+
+
 const P=[
  {k:'ssl',r:'Operations intern, Masters\' Union',t:'School Sports League',d:'Running operations for the founding edition: 50 of India\'s top schools, 10 sports and about 1,500 students at the Centre for Sports Excellence, Bengaluru, 9 to 12 January 2027. One Baton of Pride.',l:'Visit schoolsportsleague.org',u:'https://schoolsportsleague.org'},
  {k:'strr',r:'Founder',t:'STRR',d:'My coffee brand. The first product is Odd Hour, a 200 ml pouch of Arabica coffee concentrate you mix with milk or water at home.',l:'Shop at strr.in',u:'https://strr.in'},
  {k:'fide',r:'Research report',t:'Where FIDE Ratings Miss',d:'Tested FIDE\'s rating table against 1,510,378 classical games from 12 seasons. It overstates rating gaps by about 20%, juniors come out about 50 points underrated, and every fix I tested beat plain ratings in 11 of 11 seasons. Independent, not peer reviewed.',l:'Read the report',u:'https://nipuncanyou.github.io/fide-rating-research/report/'},
- {k:'muif',r:'Investment Team Representative',t:'MUIF',d:'The Masters\' Union Investment Fund. I research stocks and ETFs on the university\'s Bloomberg Terminals, review the portfolio and design the newsletter, Paisa & Perspective.',l:'MUIF on LinkedIn',u:'https://www.linkedin.com/search/results/companies/?keywords=Masters%27%20Union%20Investment%20Fund'},
+ {k:'muif',r:'Investment Team Representative',t:'MUIF',d:'The Masters\' Union Investment Fund. I research stocks and ETFs on the university\'s Bloomberg Terminals, review the portfolio and design the newsletter, Paisa & Perspective.',l:'MUIF on LinkedIn',u:'https://www.linkedin.com/company/masters-union-investment-fund'},
 ];
+$('projects').innerHTML=P.map((p,i)=>{const tag=p.u?'a':'article',at=p.u?` href="${esc(p.u)}"`:'';return `<${tag} id="p-${p.k}" class="card c${i%6} rv"${at}><span class="role">${esc(p.r)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<span class="go">${esc(p.l)} →</span>`:''}</${tag}>`}).join('');
+
 const S=[['2,800+','cups of STRR coffee sold'],['0.1%','top of Chess.com worldwide'],['1 of 6','picked from 350+ applicants for MUIF'],['AIM','Arena International Master on Chess.com']];
+$('stats').innerHTML=S.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
+const cnt=el=>{const m=el.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const n=+m[1].replace(/,/g,''),c=m[1].includes(','),t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200),v=Math.round(n*(1-(1-k)**3));el.textContent=(c?v.toLocaleString('en-IN'):v)+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('#stats b').forEach(b=>io.observe(b))}
+
 const W=[
  ['Ask why first','I test a rule before I follow it. If the numbers say something different from what I see, I go and check the numbers.'],
  ['Think a few moves ahead','Chess taught me to plan under a clock and stay calm when a position goes wrong. I bring the same habit to trades and projects.'],
  ['Start before it feels ready','I pre-ordered a course in class 10 and cold-emailed chess YouTubers until one paid me. Most things since have started the same way.'],
  ['Run several boards at once','I like weeks with a lot going on, the way a simul player walks from board to board.']
 ];
+$('ways').innerHTML=W.map(w=>`<div><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+
 const R=[['Apr 2024',1452],['Dec 2024',1692],['Jan 2025',1697]];
+$('path').innerHTML=R.map((r,i)=>`<div><span>${esc(r[0])}</span><s style="width:${((r[1]-1300)/400*100).toFixed(1)}%;animation-delay:${.3+i*.25}s"></s><span>${r[1]}</span></div>`).join('');
+
 const RS=[
  ['6/9','Skillcraft International Open, Nov 2024. 750+ players, performance 1658, level on points with 1st, ₹10,000 prize'],
  ['3rd','West Delhi Chess Tournament, Jul 2024, FIDE-rated'],
  ['3rd','Smaash Chess Master Tournament, Radisson Blu Dwarka, FIDE-rated'],
  ['U-19','53rd National Junior Championship, 2024, represented Delhi']
 ];
+const PC=['♛','♜','♝','♞','♟'];
+$('results').innerHTML=RS.map((r,i)=>`<li data-p="${PC[i]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('');
+
 const J=[
  {w:'Aug 2026 to now',t:'Co-founder',o:'I know a guy, who knows a guy',a:'Masters\' Union has a batch of about 600, and most people never find the ones they came here to meet.',b:'Built a selective discussion club: rooms of eight, pre-researched debate topics, entry by application. I started by pitching it to classes mid-lecture, then ran a campus poster campaign whose QR code led to a Rickroll titled with the club\'s name.',c:'Applications run on a rolling basis. People who stand out in the rooms get invited to a private inner group.'},
  {w:'Aug to Sep 2026',t:'Founder\'s Office intern',o:'Vilton Craft Overseas',a:'A B2B exporter of handcrafted glass decor and candles, with no content or sales material when I joined.',b:'Built the B2B content function from zero with a 30-day channel strategy and ran Instagram and LinkedIn. Made the product catalogue with per-item specs, produced the Diwali collection visuals, and built one lead sheet of distributors across Ludhiana, Delhi, Jaipur and Agra.',c:'Mapped four buyer segments for the business: corporate gifting, wedding and event decor, HORECA and retail.'},
@@ -278,58 +376,20 @@ const J=[
  {w:'Dec 2022 to Dec 2023',t:'Parliamentary Member',o:'World Teen Parliament',a:'A global teen parliament that picks members through video submissions.',b:'Applied with a video and was selected.',c:'A year as a Parliamentary Member, debating with teenagers from other countries.'},
  {g:1,w:'Nov 2022 to Sep 2025',t:'Copywriter',o:'Remote Chess Academy and others',a:'I was 15, in class 10, and had just bought an online copywriting course.',b:'Googled chess YouTubers one by one, found their emails and cold-emailed them before school. A grandmaster\'s channel, Remote Chess Academy, replied. I wrote their emails, scripts and copy for almost three years.',c:'My first paycheque was $300. It became my first investment, and I earned ₹30,000+ from copywriting in total.'}
 ];
+$('jobs').innerHTML=J.map(j=>`<details class="job${j.g?' gold':''}">${j.g?'<span class="star">★ Proudest</span>':''}<summary><span class="when">${esc(j.w)}</span><span><h3>${esc(j.t)}</h3><span class="sub">${esc(j.o)}</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="more"><div><b>The setup</b><p>${esc(j.a)}</p></div><div><b>What I did</b><p>${esc(j.b)}</p></div><div><b>What came of it</b><p>${esc(j.c)}</p></div></div></details>`).join('');
 
-/* board */
-const G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
-const start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
-const board=$('board');let sq='';
-for(let r=0;r<8;r++)for(let c=0;c<8;c++){sq+=`<i class="${(r+c)%2?'d':'l'}" data-s="${'abcdefgh'[c]}${8-r}">${r===7?`<small class="f">${'abcdefgh'[c]}</small>`:''}${c===0?`<small class="r">${8-r}</small>`:''}</i>`}
-board.innerHTML=sq;
-let pcs=[];
-const pos=(el,s)=>{const c=s.charCodeAt(0)-97,r=8-+s[1];el.style.transform=`translate(${c*100}%,${r*100}%)`;el.dataset.s=s};
-const setup=()=>{pcs.forEach(p=>p.remove());pcs=[];start.split('/').forEach((row,r)=>{let c=0;for(const ch of row){if(/\d/.test(ch)){c+=+ch;continue}const e=document.createElement('span');e.className='pc '+(ch===ch.toUpperCase()?'w':'b');e.textContent=G[ch];e.style.transition='none';pos(e,'abcdefgh'[c]+(8-r));board.appendChild(e);pcs.push(e);c++}});requestAnimationFrame(()=>pcs.forEach(p=>p.style.transition=''))};
-const M=[['e4','e2e4'],['e5','e7e5'],['Nf3','g1f3'],['Nc6','b8c6'],['Bb5','f1b5'],['a6','a7a6'],['Ba4','b5a4'],['Nf6','g8f6'],['O-O','e1g1h1f1'],['Be7','f8e7'],['Re1','f1e1'],['b5','b7b5'],['Bb3','a4b3'],['d6','d7d6'],['c3','c2c3'],['O-O','e8g8h8f8']];
-let ol='';for(let i=0;i<M.length;i+=2)ol+=`<li><em>${i/2+1}.</em><span>${M[i][0]}</span><span>${M[i+1][0]}</span></li>`;
-$('moves').innerHTML=ol;const cells=[...$('moves').querySelectorAll('span')];
-const hl=(a,b)=>{board.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));[a,b].forEach(s=>board.querySelector(`[data-s="${s}"]`)?.classList.add('hl'))};
-const mv=(f,t)=>{const p=pcs.find(p=>p.dataset.s===f);if(p)pos(p,t)};
-let k=0,tm;
-const step=()=>{if(k>=M.length){$('end').textContent='Your move.';tm=setTimeout(()=>{k=0;cells.forEach(c=>c.className='');$('end').textContent='';hl();setup();tm=setTimeout(step,1200)},4200);return}
- const u=M[k][1];mv(u.slice(0,2),u.slice(2,4));if(u.length>4)mv(u.slice(4,6),u.slice(6,8));hl(u.slice(0,2),u.slice(2,4));
- cells.forEach((c,i)=>c.className=i<k?'done':i===k?'now':'');k++;tm=setTimeout(step,1500)};
-setup();
-if(RM){M.forEach(m=>{const u=m[1];mv(u.slice(0,2),u.slice(2,4));if(u.length>4)mv(u.slice(4,6),u.slice(6,8))});cells.forEach(c=>c.className='done');$('end').textContent='Your move.'}
-else tm=setTimeout(step,1400);
 
-/* content */
-$('projects').innerHTML=P.map((p,i)=>`<a class="row fx" style="--d:${i*.07}s" href="${esc(p.u)}"><div><span class="role">${esc(p.r)}</span><h3>${esc(p.t)}</h3></div><div class="tx"><p>${esc(p.d)}</p><span class="lk">${esc(p.l)}</span></div><span class="ar" aria-hidden="true">→</span></a>`).join('');
-$('stats').innerHTML=S.map((s,i)=>`<div class="fx" style="--d:${i*.08}s"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
-const GL=['♙','♘','♗','♖'];
-$('ways').innerHTML=W.map((w,i)=>`<div class="fx" style="--d:${i*.08}s"><h3><span>${GL[i]}</span>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
-const PC=['♕','♖','♗','♘'];
-$('results').innerHTML=RS.map((r,i)=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
-$('jobs').innerHTML=J.map((j,i)=>`<details class="job fx${j.g?' pr':''}" style="--d:${Math.min(i,5)*.05}s"><summary><span class="when mono">${esc(j.w)}</span><span><h3>${esc(j.t)}${j.g?'<span class="gold">Proudest</span>':''}</h3><span class="sub">${esc(j.o)}</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="more"><div><b>The setup</b><p>${esc(j.a)}</p></div><div><b>What I did</b><p>${esc(j.b)}</p></div><div><b>What came of it</b><p>${esc(j.c)}</p></div></div></details>`).join('');
-
-/* rating chart */
-const svg=$('csvg');
-const draw=()=>{const w=svg.clientWidth||400,h=170,pl=8,pr=8,pt=30,pb=26,min=1400,max=1720;
- const x=i=>pl+i*(w-pl-pr)/(R.length-1),y=v=>pt+(max-v)/(max-min)*(h-pt-pb);
- svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
- const d=R.map((r,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(r[1]).toFixed(1)}`).join('');
- svg.innerHTML=`<line class="gl" x1="0" x2="${w}" y1="${h-pb}" y2="${h-pb}"/><path class="ln" d="${d}" pathLength="1000"/>`+R.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[1])}" r="5"/><text class="v" x="${x(i)}" y="${y(r[1])-12}" text-anchor="${i?i===R.length-1?'end':'middle':'start'}">${r[1]}</text><text x="${x(i)}" y="${h-6}" text-anchor="${i?i===R.length-1?'end':'middle':'start'}">${esc(r[0])}</text>`).join('')};
-const rob=new ResizeObserver(draw);rob.observe(svg);draw();
-
-/* reveal */
-const targets=[...document.querySelectorAll('.fx'),$('chart')];
+document.documentElement.classList.add('js');
+document.querySelectorAll('#stats>div,#ways>div,#results>li,#jobs>.job').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
+$('ways').querySelectorAll(':scope>div').forEach(e=>e.classList.add('it'));
+$('results').querySelectorAll(':scope>li').forEach(e=>e.classList.add('sl'));
+$('jobs').querySelectorAll(':scope>.job').forEach(e=>e.classList.add('sl'));
+$('stats').querySelectorAll(':scope>div').forEach(e=>e.classList.add('it'));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const targets=[...document.querySelectorAll('h2,#stats,#ways,#results,#jobs,#chs')];
 if(RM||!('IntersectionObserver' in window))targets.forEach(t=>t.classList.add('on'));
-else{const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(t=>ob.observe(t))}
-
-/* count-up */
-const cnt=el=>{const m=el.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const n=+m[1].replace(/,/g,''),c=m[1].includes(','),t0=performance.now();const f=now=>{const q=Math.min(1,(now-t0)/1400),v=Math.round(n*(1-(1-q)**3));el.textContent=(c?v.toLocaleString('en-IN'):v)+m[2];if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('#stats b').forEach(b=>io.observe(b))}
-
-/* progress + toast */
-{const bar=$('bar');let t=0;const up=()=>{t=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?(scrollY/h).toFixed(4):0)};addEventListener('scroll',()=>{if(!t){t=1;requestAnimationFrame(up)}},{passive:true});up()}
+else{const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});targets.forEach(t=>ob.observe(t))}
+{const bar=$('bar');let tk=0;const up=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?(scrollY/h).toFixed(4):0)};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});up()}
 {const t=$('toast');let h;const say=m=>{t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),2200)};
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('canyoudigitnipun@gmail.com');say('Copied. Your move.')}catch(e){say('Couldn\'t copy. It\'s canyoudigitnipun@gmail.com')}})}
 }
